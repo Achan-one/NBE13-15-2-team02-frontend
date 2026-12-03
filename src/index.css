@@ -8,9 +8,34 @@
   --color-brand-600: #4f46e5;
   --color-brand-700: #4338ca;
   --color-brand-900: #1e1b4b;
+
+  --color-adopt-50: #fffbeb;
+  --color-adopt-100: #fef3c7;
+  --color-adopt-400: #fbbf24;
+  --color-adopt-500: #f59e0b;
+  --color-adopt-600: #d97706;
+  --color-adopt-700: #b45309;
 }
 
 body {
   background-color: #fafafa;
   color: #1e293b;
+}
+
+@keyframes like-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  60% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.animate-like-pop {
+  animation: like-pop 0.4s ease-out;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out both;
 }

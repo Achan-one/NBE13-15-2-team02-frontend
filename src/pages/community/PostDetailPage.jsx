@@ -1,26 +1,57 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { getPost } from '../../api/posts'
-import { CATEGORY_LABEL, CATEGORY_COLOR, formatDate } from '../../utils/postCategory'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { getPost, deletePost, likePost, unlikePost } from '../../api/posts'
+import { useAuth } from '../../context/AuthContext'
+import { CATEGORY_LABEL, CATEGORY_COLOR, CATEGORY_ICON, formatRelativeTime } from '../../utils/postCategory'
+import CommentSection from '../../components/CommentSection'
+import Avatar from '../../components/Avatar'
+import { PageSpinner } from '../../components/Spinner'
 
 export default function PostDetailPage() {
   const { postId } = useParams()
+  const navigate = useNavigate()
+  const { member } = useAuth()
   const [post, setPost] = useState(null)
+  const [liked, setLiked] = useState(false)
+  const [justLiked, setJustLiked] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     setLoading(true)
     setError(null)
+    setLiked(false)
     getPost(postId)
       .then(setPost)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
   }, [postId])
 
-  if (loading) {
-    return <p className="max-w-3xl mx-auto px-6 py-16 text-slate-400 text-sm">불러오는 중...</p>
+  async function handleToggleLike() {
+    try {
+      const updated = liked ? await unlikePost(postId) : await likePost(postId)
+      setPost(updated)
+      setLiked(!liked)
+      if (!liked) {
+        setJustLiked(true)
+        setTimeout(() => setJustLiked(false), 400)
+      }
+    } catch (err) {
+      setError(err.message)
+    }
   }
+
+  async function handleDelete() {
+    if (!window.confirm('게시글을 삭제할까요?')) return
+    try {
+      await deletePost(postId)
+      navigate('/community')
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  if (loading) return <PageSpinner label="글을 불러오는 중이에요" />
 
   if (error) {
     return <p className="max-w-3xl mx-auto px-6 py-16 text-rose-500 text-sm">{error}</p>
@@ -28,24 +59,63 @@ export default function PostDetailPage() {
 
   if (!post) return null
 
+  const isOwner = member?.id === post.memberId
+
   return (
-    <article className="max-w-3xl mx-auto px-6 py-12">
-      <Link to="/community" className="text-sm text-slate-400 hover:text-slate-600">
-        ← 목록으로
+    <article className="max-w-3xl mx-auto px-6 py-12 animate-fade-in-up">
+      <Link to="/community" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-slate-600 transition">
+        <span aria-hidden="true">←</span> 목록으로
       </Link>
 
-      <div className="mt-6 mb-2 flex items-center gap-2">
-        <span className={`text-[11px] font-semibold rounded-full px-2 py-0.5 ${CATEGORY_COLOR[post.category] ?? 'bg-slate-100 text-slate-600'}`}>
+      <div className="mt-6 mb-3 flex items-center justify-between">
+        <span
+          className={`inline-flex items-center gap-1 text-xs font-semibold rounded-full px-3 py-1 ${CATEGORY_COLOR[post.category] ?? 'bg-slate-100 text-slate-600'}`}
+        >
+          <span aria-hidden="true">{CATEGORY_ICON[post.category] ?? '📝'}</span>
           {CATEGORY_LABEL[post.category] ?? post.category}
         </span>
-        <span className="text-xs text-slate-400">{formatDate(post.createdAt)}</span>
+        {isOwner && (
+          <div className="flex gap-3 text-xs">
+            <Link to={`/community/${postId}/edit`} className="text-slate-400 hover:text-slate-700 transition">
+              수정
+            </Link>
+            <button onClick={handleDelete} className="text-slate-400 hover:text-rose-500 transition">
+              삭제
+            </button>
+          </div>
+        )}
       </div>
 
-      <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-4">{post.title}</h1>
+      <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-5 leading-snug">{post.title}</h1>
 
-      <div className="flex items-center justify-between text-sm text-slate-500 border-b border-slate-100 pb-5 mb-6">
-        <span>{post.nickname}</span>
-        <span className="flex items-center gap-1">♥ {post.likeCount}</span>
+      <div className="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+        <Link to={`/members/${post.memberId}`} className="flex items-center gap-2.5 group">
+          <Avatar name={post.nickname} />
+          <div>
+            <div className="text-sm font-semibold text-slate-700 group-hover:text-brand-600 transition">{post.nickname}</div>
+            <div className="text-xs text-slate-400">{formatRelativeTime(post.createdAt)}</div>
+          </div>
+        </Link>
+        <button
+          onClick={handleToggleLike}
+          disabled={!member}
+          title={member ? undefined : '로그인하면 좋아요를 누를 수 있어요'}
+          className="flex items-center gap-1.5 rounded-full border border-slate-100 px-3.5 py-2 text-sm font-semibold text-slate-500 hover:border-rose-200 hover:text-rose-500 disabled:hover:border-slate-100 disabled:hover:text-slate-400 transition"
+        >
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill={liked ? 'currentColor' : 'none'}
+            stroke="currentColor"
+            strokeWidth="2"
+            className={`${liked ? 'text-rose-500' : ''} ${justLiked ? 'animate-like-pop' : ''}`}
+            aria-hidden="true"
+          >
+            <path d="M12 21s-7.5-4.6-10-9.3C.5 8 2 4 6 4c2 0 3.6 1.1 4.5 2.7C11.4 5.1 13 4 15 4c4 0 5.5 4 4 7.7C19.5 16.4 12 21 12 21z" />
+          </svg>
+          {post.likeCount}
+        </button>
       </div>
 
       {post.imageUrl && (
@@ -57,12 +127,14 @@ export default function PostDetailPage() {
       {post.tags?.length > 0 && (
         <div className="flex gap-1.5 flex-wrap mt-8">
           {post.tags.map((tag) => (
-            <span key={tag} className="text-[11px] bg-slate-100 text-slate-600 rounded-full px-2 py-0.5">
+            <span key={tag} className="text-[11px] font-medium bg-slate-100 text-slate-600 rounded-full px-2.5 py-1">
               #{tag}
             </span>
           ))}
         </div>
       )}
+
+      <CommentSection postId={postId} />
     </article>
   )
 }

@@ -13,3 +13,28 @@ export function getPosts({ category, keyword, sort = 'latest', tag, page = 0, si
 export function getPost(postId) {
   return api.get(`/posts/${postId}`)
 }
+
+export function createPost(body) {
+  return api.post('/posts', body)
+}
+
+export function updatePost(postId, body) {
+  return api.patch(`/posts/${postId}`, body)
+}
+
+export function deletePost(postId) {
+  return api.delete(`/posts/${postId}`)
+}
+
+export function likePost(postId) {
+  return api.post(`/posts/${postId}/likes`)
+}
+
+export function unlikePost(postId) {
+  return api.delete(`/posts/${postId}/likes`)
+}
+
+export function getMyPosts({ page = 0, size = 12 } = {}) {
+  const params = new URLSearchParams({ page, size })
+  return api.get(`/members/me/posts?${params.toString()}`)
+}
