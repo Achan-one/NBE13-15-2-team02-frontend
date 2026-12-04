@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CAT_TYPE_LABEL, ADOPTION_STATUS_LABEL, ADOPTION_STATUS_COLOR } from '../utils/catLabels'
-import { CatIcon } from './icons'
+import { UnknownIcon } from './icons'
 
 export default function CatCard({ cat }) {
   const [imgFailed, setImgFailed] = useState(false)
@@ -20,7 +20,7 @@ export default function CatCard({ cat }) {
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
           />
         ) : (
-          <CatIcon className="w-16 h-16 transition-transform duration-300 group-hover:scale-110" />
+          <UnknownIcon className="w-14 h-14 transition-transform duration-300 group-hover:scale-110" />
         )}
       </div>
       <div className="p-4">

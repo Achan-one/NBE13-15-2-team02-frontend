@@ -13,7 +13,7 @@ import {
   ADOPTION_STATUS_COLOR,
 } from '../../utils/catLabels'
 import { formatDate } from '../../utils/postCategory'
-import { CatIcon } from '../../components/icons'
+import { UnknownIcon } from '../../components/icons'
 
 export default function CatDetailPage() {
   const { catId } = useParams()
@@ -93,7 +93,7 @@ export default function CatDetailPage() {
               className="w-full h-full object-cover"
             />
           ) : (
-            <CatIcon className="w-28 h-28" />
+            <UnknownIcon className="w-24 h-24" />
           )}
         </div>
 

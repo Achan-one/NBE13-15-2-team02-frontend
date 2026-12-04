@@ -5,7 +5,7 @@ import PostCard from '../components/PostCard'
 import CardSkeleton from '../components/CardSkeleton'
 import EmptyState from '../components/EmptyState'
 import { CATEGORY_LABEL, CATEGORY_ICON } from '../utils/postCategory'
-import { CatIcon } from '../components/icons'
+import { HeartIcon } from '../components/icons'
 
 const CATEGORY_KEYS = Object.keys(CATEGORY_LABEL)
 
@@ -118,7 +118,7 @@ export default function HomePage() {
         <div className="bg-gradient-to-r from-adopt-50 to-white border border-adopt-100 rounded-2xl p-8 flex items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-white items-center justify-center text-adopt-400 shadow-sm">
-              <CatIcon className="w-8 h-8" />
+              <HeartIcon className="w-7 h-7" />
             </div>
             <div>
               <h3 className="font-bold text-slate-900 mb-1">새 가족을 찾고 있는 고양이들도 있어요</h3>

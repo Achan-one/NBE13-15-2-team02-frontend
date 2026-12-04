@@ -12,6 +12,31 @@ export function PawIcon({ className = 'w-4 h-4' }) {
   )
 }
 
+export function HeartIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 21s-7.5-4.6-10-9.3C.5 8 2 4 6 4c2 0 3.6 1.1 4.5 2.7C11.4 5.1 13 4 15 4c4 0 5.5 4 4 7.7C19.5 16.4 12 21 12 21z" />
+    </svg>
+  )
+}
+
+export function UnknownIcon({ className = 'w-10 h-10' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M9.8 9.6a2.3 2.3 0 1 1 3.4 2c-.7.45-1.2 1-1.2 2.1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="16.6" r="1" fill="currentColor" />
+    </svg>
+  )
+}
+
 function OutlineIcon({ className, children }) {
   return (
     <svg

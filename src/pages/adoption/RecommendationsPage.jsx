@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { getRecommendations } from '../../api/adoptions'
 import { PageSpinner } from '../../components/Spinner'
 import EmptyState from '../../components/EmptyState'
-import { SparkleIcon, CatIcon } from '../../components/icons'
+import { SparkleIcon, CatIcon, UnknownIcon } from '../../components/icons'
 
 export default function RecommendationsPage() {
   const [cats, setCats] = useState([])
@@ -41,7 +41,7 @@ export default function RecommendationsPage() {
             >
               <div className="flex items-center gap-4">
                 <div className="relative w-14 h-14 rounded-xl bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-adopt-300 shrink-0">
-                  <CatIcon className="w-8 h-8" />
+                  <UnknownIcon className="w-7 h-7" />
                   {i < 3 && (
                     <span className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-adopt-500 text-white text-[10px] font-bold flex items-center justify-center">
                       {i + 1}
