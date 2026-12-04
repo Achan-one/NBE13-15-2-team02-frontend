@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { getRecommendations } from '../../api/adoptions'
 import { PageSpinner } from '../../components/Spinner'
 import EmptyState from '../../components/EmptyState'
-import { SparkleIcon, CatIcon, UnknownIcon } from '../../components/icons'
+import { SparkleIcon, SearchIcon, UnknownIcon } from '../../components/icons'
 
 export default function RecommendationsPage() {
   const [cats, setCats] = useState([])
@@ -68,7 +68,7 @@ export default function RecommendationsPage() {
             </Link>
           ))}
           {cats.length === 0 && (
-            <EmptyState icon={<CatIcon className="w-9 h-9" />} title="추천할 고양이가 없어요" description="조건에 맞는 고양이가 등록되면 알려드릴게요." />
+            <EmptyState icon={<SearchIcon className="w-9 h-9" />} title="추천할 고양이가 없어요" description="조건에 맞는 고양이가 등록되면 알려드릴게요." />
           )}
         </div>
       )}

@@ -3,7 +3,7 @@ import { getCats } from '../../api/cats'
 import CatCard from '../../components/CatCard'
 import CardSkeleton from '../../components/CardSkeleton'
 import EmptyState from '../../components/EmptyState'
-import { CatIcon } from '../../components/icons'
+import { SearchIcon } from '../../components/icons'
 import { CAT_TYPE_LABEL, GENDER_LABEL, BREED_LABEL } from '../../utils/catLabels'
 
 export default function AdoptionListPage() {
@@ -111,7 +111,7 @@ export default function AdoptionListPage() {
               <CatCard key={cat.catId} cat={cat} />
             ))}
             {pageData.content.length === 0 && (
-              <EmptyState icon={<CatIcon className="w-9 h-9" />} title="조건에 맞는 고양이가 없어요" description="필터를 조금 바꿔서 다시 찾아보세요." />
+              <EmptyState icon={<SearchIcon className="w-9 h-9" />} title="조건에 맞는 고양이가 없어요" description="필터를 조금 바꿔서 다시 찾아보세요." />
             )}
           </div>
 
