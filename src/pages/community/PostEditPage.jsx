@@ -5,6 +5,7 @@ import { PageSpinner } from '../../components/Spinner'
 import { CATEGORY_LABEL } from '../../utils/postCategory'
 
 const CATEGORIES = Object.keys(CATEGORY_LABEL)
+const CAT_REQUIRED_CATEGORIES = ['ADOPTION', 'LOST']
 
 export default function PostEditPage() {
   const { postId } = useParams()
@@ -12,6 +13,7 @@ export default function PostEditPage() {
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
   const [category, setCategory] = useState('DAILY')
+  const [catId, setCatId] = useState(null)
   const [imageUrl, setImageUrl] = useState('')
   const [tagsText, setTagsText] = useState('')
   const [loading, setLoading] = useState(true)
@@ -24,12 +26,17 @@ export default function PostEditPage() {
         setTitle(post.title)
         setContent(post.content)
         setCategory(post.category)
+        setCatId(post.catId)
         setImageUrl(post.imageUrl ?? '')
         setTagsText((post.tags ?? []).join(', '))
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
   }, [postId])
+
+  // 글 수정 API는 catId를 바꿀 수 없다. 원래 연결된 고양이가 없으면
+  // 입양·분실 카테고리로는 저장할 수 없다 (백엔드가 카테고리마다 고양이 필수 여부를 검사함).
+  const blockedByMissingCat = CAT_REQUIRED_CATEGORIES.includes(category) && !catId
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -69,6 +76,11 @@ export default function PostEditPage() {
               </option>
             ))}
           </select>
+          {blockedByMissingCat && (
+            <p className="text-xs text-rose-500 mt-1">
+              이 글은 연결된 고양이가 없어서 입양·분실 카테고리로 저장할 수 없어요. (고양이 연결은 작성할 때만 설정할 수 있어요)
+            </p>
+          )}
         </div>
 
         <div>
@@ -122,7 +134,7 @@ export default function PostEditPage() {
           </button>
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || blockedByMissingCat}
             className="flex-1 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-semibold rounded-lg py-2.5 transition"
           >
             {submitting ? '저장 중...' : '저장'}
