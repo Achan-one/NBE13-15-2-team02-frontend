@@ -4,6 +4,7 @@ import { getMyCats } from '../../api/cats'
 import CatCard from '../../components/CatCard'
 import CardSkeleton from '../../components/CardSkeleton'
 import EmptyState from '../../components/EmptyState'
+import { CatIcon } from '../../components/icons'
 
 export default function MyCatsPage() {
   const [pageData, setPageData] = useState(null)
@@ -39,7 +40,7 @@ export default function MyCatsPage() {
             ))}
             {pageData.content.length === 0 && (
               <EmptyState
-                icon="🐱"
+                icon={<CatIcon className="w-9 h-9" />}
                 title="아직 등록한 고양이가 없어요"
                 description="새 가족을 찾아줄 고양이를 등록해보세요."
                 action={

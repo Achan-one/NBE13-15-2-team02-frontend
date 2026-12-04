@@ -6,6 +6,7 @@ import { formatRelativeTime } from '../../utils/postCategory'
 import { PageSpinner } from '../../components/Spinner'
 import EmptyState from '../../components/EmptyState'
 import Avatar from '../../components/Avatar'
+import { InboxIcon } from '../../components/icons'
 
 export default function ReceivedAdoptionRequestsPage() {
   const [pageData, setPageData] = useState(null)
@@ -106,7 +107,7 @@ export default function ReceivedAdoptionRequestsPage() {
             </div>
           ))}
           {pageData.content.length === 0 && (
-            <EmptyState icon="📬" title="받은 신청이 없어요" description="고양이를 등록하고 공고를 열면 신청을 받을 수 있어요." />
+            <EmptyState icon={<InboxIcon className="w-9 h-9" />} title="받은 신청이 없어요" description="고양이를 등록하고 공고를 열면 신청을 받을 수 있어요." />
           )}
 
           {pageData.totalPages > 1 && (

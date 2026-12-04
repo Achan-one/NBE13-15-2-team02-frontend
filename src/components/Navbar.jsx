@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Avatar from './Avatar'
+import { PawIcon } from './icons'
 
 const navItems = [
   { to: '/', label: '홈', end: true },
@@ -24,8 +25,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
-          <div className="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center text-lg">
-            🐾
+          <div className="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center">
+            <PawIcon className="w-4 h-4" />
           </div>
           <span className="font-bold text-lg tracking-tight">네코리</span>
         </Link>

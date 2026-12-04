@@ -1,3 +1,5 @@
+import { SunIcon, PawIcon, LightbulbIcon, HomeIcon, PinIcon } from '../components/icons'
+
 export const CATEGORY_LABEL = {
   DAILY: '일상',
   STRAY: '길고양이',
@@ -6,12 +8,13 @@ export const CATEGORY_LABEL = {
   LOST: '분실',
 }
 
+// 컴포넌트 참조를 담아 둔다. 쓸 때 <Icon className="..." />처럼 태그로 렌더링한다.
 export const CATEGORY_ICON = {
-  DAILY: '☀️',
-  STRAY: '🐾',
-  INFO: '💡',
-  ADOPTION: '🏠',
-  LOST: '📍',
+  DAILY: SunIcon,
+  STRAY: PawIcon,
+  INFO: LightbulbIcon,
+  ADOPTION: HomeIcon,
+  LOST: PinIcon,
 }
 
 export const CATEGORY_COLOR = {

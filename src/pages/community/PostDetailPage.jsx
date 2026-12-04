@@ -6,6 +6,7 @@ import { CATEGORY_LABEL, CATEGORY_COLOR, CATEGORY_ICON, formatRelativeTime } fro
 import CommentSection from '../../components/CommentSection'
 import Avatar from '../../components/Avatar'
 import { PageSpinner } from '../../components/Spinner'
+import { DocumentIcon } from '../../components/icons'
 
 export default function PostDetailPage() {
   const { postId } = useParams()
@@ -60,6 +61,7 @@ export default function PostDetailPage() {
   if (!post) return null
 
   const isOwner = member?.id === post.memberId
+  const CategoryIcon = CATEGORY_ICON[post.category] ?? DocumentIcon
 
   return (
     <article className="max-w-3xl mx-auto px-6 py-12 animate-fade-in-up">
@@ -71,7 +73,7 @@ export default function PostDetailPage() {
         <span
           className={`inline-flex items-center gap-1 text-xs font-semibold rounded-full px-3 py-1 ${CATEGORY_COLOR[post.category] ?? 'bg-slate-100 text-slate-600'}`}
         >
-          <span aria-hidden="true">{CATEGORY_ICON[post.category] ?? '📝'}</span>
+          <CategoryIcon className="w-3.5 h-3.5" />
           {CATEGORY_LABEL[post.category] ?? post.category}
         </span>
         {isOwner && (

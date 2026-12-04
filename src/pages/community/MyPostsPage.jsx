@@ -4,6 +4,7 @@ import { getMyPosts } from '../../api/posts'
 import PostCard from '../../components/PostCard'
 import CardSkeleton from '../../components/CardSkeleton'
 import EmptyState from '../../components/EmptyState'
+import { DocumentIcon } from '../../components/icons'
 
 export default function MyPostsPage() {
   const [pageData, setPageData] = useState(null)
@@ -39,7 +40,7 @@ export default function MyPostsPage() {
             ))}
             {pageData.content.length === 0 && (
               <EmptyState
-                icon="📝"
+                icon={<DocumentIcon className="w-9 h-9" />}
                 title="아직 쓴 글이 없어요"
                 description="첫 번째 이야기를 남겨보세요."
                 action={

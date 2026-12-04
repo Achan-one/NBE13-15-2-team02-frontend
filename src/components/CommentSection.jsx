@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { getComments, createComment, updateComment, deleteComment } from '../api/comments'
 import { formatRelativeTime } from '../utils/postCategory'
 import Avatar from './Avatar'
+import { ChatIcon } from './icons'
 
 export default function CommentSection({ postId }) {
   const { member } = useAuth()
@@ -65,7 +66,7 @@ export default function CommentSection({ postId }) {
   return (
     <div className="mt-10 border-t border-slate-100 pt-8">
       <h2 className="font-bold text-slate-900 mb-5 flex items-center gap-1.5">
-        <span aria-hidden="true">💬</span> 댓글 {comments.length}개
+        <ChatIcon className="w-4 h-4 text-slate-400" /> 댓글 {comments.length}개
       </h2>
 
       {error && <p className="text-sm text-rose-500 mb-3">{error}</p>}
@@ -139,7 +140,7 @@ export default function CommentSection({ postId }) {
           </div>
         ))}
         {comments.length === 0 && (
-          <p className="text-sm text-slate-400 text-center py-6">아직 댓글이 없어요. 첫 댓글을 남겨보세요 🐾</p>
+          <p className="text-sm text-slate-400 text-center py-6">아직 댓글이 없어요. 첫 댓글을 남겨보세요</p>
         )}
       </div>
     </div>

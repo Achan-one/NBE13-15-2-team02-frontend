@@ -5,6 +5,7 @@ import { REQUEST_STATUS_LABEL, REQUEST_STATUS_COLOR } from '../../utils/catLabel
 import { formatRelativeTime } from '../../utils/postCategory'
 import { PageSpinner } from '../../components/Spinner'
 import EmptyState from '../../components/EmptyState'
+import { OutboxIcon } from '../../components/icons'
 
 export default function MyAdoptionRequestsPage() {
   const [pageData, setPageData] = useState(null)
@@ -75,7 +76,7 @@ export default function MyAdoptionRequestsPage() {
             </div>
           ))}
           {pageData.content.length === 0 && (
-            <EmptyState icon="📭" title="보낸 신청이 없어요" description="마음에 드는 고양이를 찾아 입양을 신청해보세요." />
+            <EmptyState icon={<OutboxIcon className="w-9 h-9" />} title="보낸 신청이 없어요" description="마음에 드는 고양이를 찾아 입양을 신청해보세요." />
           )}
 
           {pageData.totalPages > 1 && (

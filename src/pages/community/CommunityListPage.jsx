@@ -5,6 +5,7 @@ import PostCard from '../../components/PostCard'
 import CardSkeleton from '../../components/CardSkeleton'
 import EmptyState from '../../components/EmptyState'
 import { CATEGORY_LABEL, CATEGORY_ICON } from '../../utils/postCategory'
+import { SearchIcon } from '../../components/icons'
 
 const CATEGORIES = [null, 'DAILY', 'STRAY', 'INFO', 'ADOPTION', 'LOST']
 
@@ -45,20 +46,23 @@ export default function CommunityListPage() {
       </div>
 
       <div className="flex gap-2 mb-4 flex-wrap">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c ?? 'ALL'}
-            onClick={() => handleCategoryChange(c)}
-            className={`inline-flex items-center gap-1.5 text-sm font-semibold rounded-full px-4 py-2 transition ${
-              category === c
-                ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30'
-                : 'bg-white border border-slate-200 text-slate-600 hover:border-brand-200 hover:text-brand-700'
-            }`}
-          >
-            {c && <span aria-hidden="true">{CATEGORY_ICON[c]}</span>}
-            {c ? CATEGORY_LABEL[c] : '전체'}
-          </button>
-        ))}
+        {CATEGORIES.map((c) => {
+          const CategoryIcon = c ? CATEGORY_ICON[c] : null
+          return (
+            <button
+              key={c ?? 'ALL'}
+              onClick={() => handleCategoryChange(c)}
+              className={`inline-flex items-center gap-1.5 text-sm font-semibold rounded-full px-4 py-2 transition ${
+                category === c
+                  ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30'
+                  : 'bg-white border border-slate-200 text-slate-600 hover:border-brand-200 hover:text-brand-700'
+              }`}
+            >
+              {CategoryIcon && <CategoryIcon className="w-3.5 h-3.5" />}
+              {c ? CATEGORY_LABEL[c] : '전체'}
+            </button>
+          )
+        })}
       </div>
 
       <div className="flex gap-2 mb-8">
@@ -115,14 +119,13 @@ export default function CommunityListPage() {
             ))}
             {pageData.content.length === 0 && hasFilter && (
               <EmptyState
-                icon="🔍"
+                icon={<SearchIcon className="w-9 h-9" />}
                 title="조건에 맞는 글이 없어요"
                 description="다른 카테고리나 검색어로 다시 찾아보세요."
               />
             )}
             {pageData.content.length === 0 && !hasFilter && (
               <EmptyState
-                icon="🐾"
                 title="아직 올라온 글이 없어요"
                 description="첫 번째 이야기를 남겨보는 건 어떨까요?"
                 action={

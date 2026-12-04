@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { getRecommendations } from '../../api/adoptions'
 import { PageSpinner } from '../../components/Spinner'
 import EmptyState from '../../components/EmptyState'
+import { SparkleIcon, CatIcon } from '../../components/icons'
 
 export default function RecommendationsPage() {
   const [cats, setCats] = useState([])
@@ -23,7 +24,7 @@ export default function RecommendationsPage() {
   return (
     <section className="max-w-4xl mx-auto px-6 py-12">
       <h1 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-        <span aria-hidden="true">✨</span> 맞춤 추천
+        <SparkleIcon className="w-5 h-5 text-adopt-500" /> 맞춤 추천
       </h1>
       {message && <p className="text-slate-400 text-sm mb-8">{message}</p>}
 
@@ -39,8 +40,8 @@ export default function RecommendationsPage() {
               className="flex items-center justify-between bg-white border border-adopt-100 rounded-2xl p-5 hover:border-adopt-300 hover:shadow-lg hover:shadow-adopt-100/60 transition"
             >
               <div className="flex items-center gap-4">
-                <div className="relative w-14 h-14 rounded-xl bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-2xl shrink-0">
-                  🐱
+                <div className="relative w-14 h-14 rounded-xl bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-adopt-300 shrink-0">
+                  <CatIcon className="w-8 h-8" />
                   {i < 3 && (
                     <span className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-adopt-500 text-white text-[10px] font-bold flex items-center justify-center">
                       {i + 1}
@@ -67,7 +68,7 @@ export default function RecommendationsPage() {
             </Link>
           ))}
           {cats.length === 0 && (
-            <EmptyState icon="🙀" title="추천할 고양이가 없어요" description="조건에 맞는 고양이가 등록되면 알려드릴게요." />
+            <EmptyState icon={<CatIcon className="w-9 h-9" />} title="추천할 고양이가 없어요" description="조건에 맞는 고양이가 등록되면 알려드릴게요." />
           )}
         </div>
       )}

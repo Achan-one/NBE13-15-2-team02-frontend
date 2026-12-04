@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import Avatar from './Avatar'
 import { CATEGORY_LABEL, CATEGORY_COLOR, CATEGORY_ICON, formatRelativeTime } from '../utils/postCategory'
+import { DocumentIcon } from './icons'
 
 export default function PostCard({ post }) {
+  const CategoryIcon = CATEGORY_ICON[post.category] ?? DocumentIcon
+
   return (
     <Link
       to={`/community/${post.postId}`}
@@ -12,7 +15,7 @@ export default function PostCard({ post }) {
         <span
           className={`inline-flex items-center gap-1 text-[11px] font-semibold rounded-full px-2.5 py-1 ${CATEGORY_COLOR[post.category] ?? 'bg-slate-100 text-slate-600'}`}
         >
-          <span aria-hidden="true">{CATEGORY_ICON[post.category] ?? '📝'}</span>
+          <CategoryIcon className="w-3 h-3" />
           {CATEGORY_LABEL[post.category] ?? post.category}
         </span>
         <span className="text-xs text-slate-400">{formatRelativeTime(post.createdAt)}</span>

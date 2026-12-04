@@ -13,6 +13,7 @@ import {
   ADOPTION_STATUS_COLOR,
 } from '../../utils/catLabels'
 import { formatDate } from '../../utils/postCategory'
+import { CatIcon } from '../../components/icons'
 
 export default function CatDetailPage() {
   const { catId } = useParams()
@@ -82,8 +83,8 @@ export default function CatDetailPage() {
       </Link>
 
       <div className="mt-6 grid md:grid-cols-2 gap-8">
-        <div className="aspect-square rounded-2xl bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-[120px]">
-          🐱
+        <div className="aspect-square rounded-2xl bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-adopt-300">
+          <CatIcon className="w-28 h-28" />
         </div>
 
         <div>
