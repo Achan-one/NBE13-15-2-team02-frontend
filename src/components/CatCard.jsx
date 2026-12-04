@@ -1,15 +1,27 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CAT_TYPE_LABEL, ADOPTION_STATUS_LABEL, ADOPTION_STATUS_COLOR } from '../utils/catLabels'
 import { CatIcon } from './icons'
 
 export default function CatCard({ cat }) {
+  const [imgFailed, setImgFailed] = useState(false)
+
   return (
     <Link
       to={`/adoption/${cat.catId}`}
       className="group block bg-white rounded-2xl border border-adopt-100 overflow-hidden transition hover:border-adopt-300 hover:shadow-lg hover:shadow-adopt-100/60 hover:-translate-y-0.5"
     >
       <div className="relative aspect-square bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-adopt-300 overflow-hidden">
-        <CatIcon className="w-16 h-16 transition-transform duration-300 group-hover:scale-110" />
+        {cat.imageUrl && !imgFailed ? (
+          <img
+            src={cat.imageUrl}
+            alt={cat.name}
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+          />
+        ) : (
+          <CatIcon className="w-16 h-16 transition-transform duration-300 group-hover:scale-110" />
+        )}
       </div>
       <div className="p-4">
         <div className="flex items-center justify-between mb-1">

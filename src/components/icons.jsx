@@ -121,22 +121,21 @@ export function OutboxIcon({ className = 'w-4 h-4' }) {
 
 export function CatIcon({ className = 'w-10 h-10' }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M6 9 4 4l3.5 2.3" />
-      <path d="M18 9l2-5-3.5 2.3" />
-      <path d="M6 9c0-2.8 2.7-4.5 6-4.5s6 1.7 6 4.5c1.6.6 2.5 2 2.5 3.8 0 3.9-3.8 7.2-8.5 7.2S3.5 16.7 3.5 12.8c0-1.8.9-3.2 2.5-3.8Z" />
-      <circle cx="9.3" cy="12.2" r=".9" fill="currentColor" stroke="none" />
-      <circle cx="14.7" cy="12.2" r=".9" fill="currentColor" stroke="none" />
-      <path d="M11 14.4c.3.4.7.4 1 0" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6.5 10 5 5l4.5 3" />
+        <path d="M17.5 10 19 5l-4.5 3" />
+        <circle cx="12" cy="13.5" r="7.2" />
+      </g>
+      <circle cx="9.2" cy="13" r="1" fill="currentColor" />
+      <circle cx="14.8" cy="13" r="1" fill="currentColor" />
+      <path
+        d="M10.5 16c.5.6 2.5.6 3 0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
     </svg>
   )
 }

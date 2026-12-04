@@ -26,6 +26,7 @@ export default function CatDetailPage() {
   const [applyError, setApplyError] = useState(null)
   const [applySuccess, setApplySuccess] = useState(false)
   const [statusChanging, setStatusChanging] = useState(false)
+  const [imgFailed, setImgFailed] = useState(false)
 
   function load() {
     getCat(catId).then(setCat).catch((err) => setError(err.message))
@@ -83,8 +84,17 @@ export default function CatDetailPage() {
       </Link>
 
       <div className="mt-6 grid md:grid-cols-2 gap-8">
-        <div className="aspect-square rounded-2xl bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-adopt-300">
-          <CatIcon className="w-28 h-28" />
+        <div className="aspect-square rounded-2xl bg-gradient-to-br from-adopt-100 to-adopt-50 flex items-center justify-center text-adopt-300 overflow-hidden">
+          {cat.imageUrl && !imgFailed ? (
+            <img
+              src={cat.imageUrl}
+              alt={cat.name}
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <CatIcon className="w-28 h-28" />
+          )}
         </div>
 
         <div>
