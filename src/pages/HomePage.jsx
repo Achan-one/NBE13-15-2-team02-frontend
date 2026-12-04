@@ -117,7 +117,7 @@ export default function HomePage() {
       <section className="max-w-6xl mx-auto px-6 py-10 mb-10">
         <div className="bg-gradient-to-r from-adopt-50 to-white border border-adopt-100 rounded-2xl p-8 flex items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-white items-center justify-center text-adopt-400 shadow-sm">
+            <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-white items-center justify-center text-rose-500 shadow-sm">
               <HeartIcon className="w-7 h-7" />
             </div>
             <div>
