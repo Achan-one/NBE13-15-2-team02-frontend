@@ -15,7 +15,7 @@ export function PawIcon({ className = 'w-4 h-4' }) {
 export function HeartIcon({ className = 'w-4 h-4' }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M12 21s-7.5-4.6-10-9.3C.5 8 2 4 6 4c2 0 3.6 1.1 4.5 2.7C11.4 5.1 13 4 15 4c4 0 5.5 4 4 7.7C19.5 16.4 12 21 12 21z" />
+      <path d="M12 20.5C12 20.5 3 14 3 8.5 3 4.5 7 3 9.5 4.5 11 5.4 12 7 12 7.5 12 7 13 5.4 14.5 4.5 17 3 21 4.5 21 8.5 21 14 12 20.5 12 20.5Z" />
     </svg>
   )
 }
