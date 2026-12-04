@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { getComments, createComment, updateComment, deleteComment } from '../api/comments'
+import { getComments, createComment, updateComment, deleteComment, likeComment, unlikeComment } from '../api/comments'
 import { formatRelativeTime } from '../utils/postCategory'
 import Avatar from './Avatar'
 import { ChatIcon } from './icons'
@@ -13,6 +13,8 @@ export default function CommentSection({ postId }) {
   const [editingContent, setEditingContent] = useState('')
   const [error, setError] = useState(null)
   const [submitting, setSubmitting] = useState(false)
+  const [likedIds, setLikedIds] = useState(new Set())
+  const [justLikedId, setJustLikedId] = useState(null)
 
   function load() {
     getComments(postId, { size: 50 })
@@ -20,7 +22,29 @@ export default function CommentSection({ postId }) {
       .catch((err) => setError(err.message))
   }
 
-  useEffect(load, [postId])
+  useEffect(() => {
+    setLikedIds(new Set())
+    load()
+  }, [postId])
+
+  async function handleToggleLike(comment) {
+    const isLiked = likedIds.has(comment.commentId)
+    try {
+      const updated = isLiked ? await unlikeComment(comment.commentId) : await likeComment(comment.commentId)
+      setComments((prev) => prev.map((c) => (c.commentId === comment.commentId ? updated : c)))
+      setLikedIds((prev) => {
+        const next = new Set(prev)
+        isLiked ? next.delete(comment.commentId) : next.add(comment.commentId)
+        return next
+      })
+      if (!isLiked) {
+        setJustLikedId(comment.commentId)
+        setTimeout(() => setJustLikedId(null), 400)
+      }
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
   async function handleCreate(e) {
     e.preventDefault()
@@ -126,14 +150,38 @@ export default function CommentSection({ postId }) {
                 )}
               </div>
 
-              {editingId !== comment.commentId && member?.id === comment.memberId && (
-                <div className="flex gap-3 mt-1 ml-1">
-                  <button onClick={() => startEdit(comment)} className="text-[11px] text-slate-400 hover:text-slate-600">
-                    수정
+              {editingId !== comment.commentId && (
+                <div className="flex items-center gap-3 mt-1 ml-1">
+                  <button
+                    onClick={() => handleToggleLike(comment)}
+                    disabled={!member}
+                    title={member ? undefined : '로그인하면 좋아요를 누를 수 있어요'}
+                    className="flex items-center gap-1 text-[11px] text-slate-400 hover:text-rose-500 disabled:hover:text-slate-400 transition"
+                  >
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill={likedIds.has(comment.commentId) ? 'currentColor' : 'none'}
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className={`${likedIds.has(comment.commentId) ? 'text-rose-500' : ''} ${justLikedId === comment.commentId ? 'animate-like-pop' : ''}`}
+                      aria-hidden="true"
+                    >
+                      <path d="M12 20.5C12 20.5 3 14 3 8.5 3 4.5 7 3 9.5 4.5 11 5.4 12 7 12 7.5 12 7 13 5.4 14.5 4.5 17 3 21 4.5 21 8.5 21 14 12 20.5 12 20.5Z" />
+                    </svg>
+                    {comment.likeCount > 0 && comment.likeCount}
                   </button>
-                  <button onClick={() => handleDelete(comment.commentId)} className="text-[11px] text-slate-400 hover:text-rose-500">
-                    삭제
-                  </button>
+                  {member?.id === comment.memberId && (
+                    <>
+                      <button onClick={() => startEdit(comment)} className="text-[11px] text-slate-400 hover:text-slate-600">
+                        수정
+                      </button>
+                      <button onClick={() => handleDelete(comment.commentId)} className="text-[11px] text-slate-400 hover:text-rose-500">
+                        삭제
+                      </button>
+                    </>
+                  )}
                 </div>
               )}
             </div>

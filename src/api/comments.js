@@ -16,3 +16,11 @@ export function updateComment(commentId, content) {
 export function deleteComment(commentId) {
   return api.delete(`/comments/${commentId}`)
 }
+
+export function likeComment(commentId) {
+  return api.post(`/comments/${commentId}/likes`)
+}
+
+export function unlikeComment(commentId) {
+  return api.delete(`/comments/${commentId}/likes`)
+}
