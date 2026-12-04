@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { createPost } from '../../api/posts'
 import { getMyCats } from '../../api/cats'
 import { CATEGORY_LABEL } from '../../utils/postCategory'
@@ -9,9 +9,13 @@ const CAT_REQUIRED_CATEGORIES = ['ADOPTION', 'LOST']
 
 export default function PostWritePage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const categoryFromUrl = searchParams.get('category')
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
-  const [category, setCategory] = useState('DAILY')
+  const [category, setCategory] = useState(
+    CATEGORIES.includes(categoryFromUrl) ? categoryFromUrl : 'DAILY',
+  )
   const [catId, setCatId] = useState('')
   const [myCats, setMyCats] = useState(null)
   const [imageUrl, setImageUrl] = useState('')

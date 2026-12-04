@@ -10,7 +10,7 @@ import { SearchIcon } from '../../components/icons'
 const CATEGORIES = [null, 'DAILY', 'STRAY', 'INFO', 'ADOPTION', 'LOST']
 
 export default function CommunityListPage() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const initialCategory = searchParams.get('category')
   const [category, setCategory] = useState(
     CATEGORIES.includes(initialCategory) ? initialCategory : null,
@@ -34,6 +34,8 @@ export default function CommunityListPage() {
   function handleCategoryChange(next) {
     setCategory(next)
     setPage(0)
+    // 글쓰기 버튼이 지금 보고 있는 카테고리를 그대로 이어받을 수 있도록 URL에도 반영한다.
+    setSearchParams(next ? { category: next } : {}, { replace: true })
   }
 
   const hasFilter = Boolean(category || keyword)

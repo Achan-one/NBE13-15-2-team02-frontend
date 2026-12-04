@@ -1,8 +1,13 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function CommunitySubNav() {
   const { member } = useAuth()
+  const location = useLocation()
+
+  // 게시판에서 카테고리를 걸러 보고 있었다면, 글쓰기도 그 카테고리를 이어받는다.
+  const currentCategory = new URLSearchParams(location.search).get('category')
+  const writeTo = currentCategory ? `/community/new?category=${currentCategory}` : '/community/new'
 
   return (
     <div className="border-b border-slate-100 bg-white">
@@ -19,7 +24,7 @@ export default function CommunitySubNav() {
         </div>
         {member && (
           <Link
-            to="/community/new"
+            to={writeTo}
             className="bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg px-3 py-1.5 text-xs transition"
           >
             글쓰기
