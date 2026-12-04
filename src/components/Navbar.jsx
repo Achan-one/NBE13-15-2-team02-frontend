@@ -131,22 +131,22 @@ export default function Navbar() {
                 </button>
               </>
             ) : (
-              <>
+              <div className="flex gap-2">
                 <Link
                   to="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="text-sm font-medium text-slate-600 px-2 py-2"
+                  className="flex-1 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-center"
                 >
                   로그인
                 </Link>
                 <Link
                   to="/signup"
                   onClick={() => setMenuOpen(false)}
-                  className="text-sm font-semibold text-white bg-brand-600 rounded-lg px-4 py-2.5 text-center"
+                  className="flex-1 text-sm font-semibold text-white bg-brand-600 rounded-lg px-4 py-2.5 text-center"
                 >
                   회원가입
                 </Link>
-              </>
+              </div>
             )}
           </div>
         </div>
