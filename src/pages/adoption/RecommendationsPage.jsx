@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { getRecommendations } from '../../api/adoptions'
 import { PageSpinner } from '../../components/Spinner'
 import EmptyState from '../../components/EmptyState'
+import PreferredTagsPanel from '../../components/PreferredTagsPanel'
 import { SparkleIcon, SearchIcon, UnknownIcon } from '../../components/icons'
 
 export default function RecommendationsPage() {
@@ -10,6 +11,7 @@ export default function RecommendationsPage() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     getRecommendations(10)
@@ -19,14 +21,23 @@ export default function RecommendationsPage() {
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
-  }, [])
+  }, [reloadKey])
+
+  // 선호 태그를 저장하면 추천을 다시 불러온다
+  function reload() {
+    setLoading(true)
+    setError(null)
+    setReloadKey((k) => k + 1)
+  }
 
   return (
     <section className="max-w-4xl mx-auto px-6 py-12">
       <h1 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
         <SparkleIcon className="w-5 h-5 text-adopt-500" /> 맞춤 추천
       </h1>
-      {message && <p className="text-slate-400 text-sm mb-8">{message}</p>}
+      {message && <p className="text-slate-400 text-sm mb-6">{message}</p>}
+
+      <PreferredTagsPanel onSaved={reload} />
 
       {error && <p className="text-rose-500 text-sm">{error}</p>}
       {loading && <PageSpinner label="취향에 맞는 고양이를 찾는 중이에요" />}
