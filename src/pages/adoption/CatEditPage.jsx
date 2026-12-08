@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getCat, updateCat } from '../../api/cats'
 import { PageSpinner } from '../../components/Spinner'
+import CatTagPicker from '../../components/CatTagPicker'
 import { CAT_TYPE_LABEL, BREED_LABEL, GENDER_LABEL, NEUTERED_LABEL } from '../../utils/catLabels'
 
 export default function CatEditPage() {
   const { catId } = useParams()
   const navigate = useNavigate()
   const [form, setForm] = useState(null)
-  const [tagsText, setTagsText] = useState('')
+  const [tags, setTags] = useState([])
   const [error, setError] = useState(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -25,7 +26,7 @@ export default function CatEditPage() {
           description: cat.description ?? '',
           imageUrl: cat.imageUrl ?? '',
         })
-        setTagsText((cat.tags ?? []).map((t) => t.name).join(', '))
+        setTags((cat.tags ?? []).map((t) => t.name))
       })
       .catch((err) => setError(err.message))
   }, [catId])
@@ -39,10 +40,6 @@ export default function CatEditPage() {
     setError(null)
     setSubmitting(true)
     try {
-      const tags = tagsText
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean)
       await updateCat(catId, {
         name: form.name,
         type: form.type,
@@ -173,14 +170,7 @@ export default function CatEditPage() {
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium text-slate-600 mb-1">태그 (쉼표로 구분)</label>
-          <input
-            value={tagsText}
-            onChange={(e) => setTagsText(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-adopt-500"
-          />
-        </div>
+        <CatTagPicker value={tags} onChange={setTags} />
 
         {error && <p className="text-sm text-rose-500">{error}</p>}
 

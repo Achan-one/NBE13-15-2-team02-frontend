@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createCat } from '../../api/cats'
+import CatTagPicker from '../../components/CatTagPicker'
 import { CAT_TYPE_LABEL, BREED_LABEL, GENDER_LABEL, NEUTERED_LABEL } from '../../utils/catLabels'
 
 export default function CatRegisterPage() {
@@ -15,7 +16,7 @@ export default function CatRegisterPage() {
     description: '',
     imageUrl: '',
   })
-  const [tagsText, setTagsText] = useState('')
+  const [tags, setTags] = useState([])
   const [error, setError] = useState(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -28,10 +29,6 @@ export default function CatRegisterPage() {
     setError(null)
     setSubmitting(true)
     try {
-      const tags = tagsText
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean)
       const cat = await createCat({
         name: form.name,
         type: form.type,
@@ -161,15 +158,7 @@ export default function CatRegisterPage() {
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium text-slate-600 mb-1">태그 (쉼표로 구분, 선택)</label>
-          <input
-            value={tagsText}
-            onChange={(e) => setTagsText(e.target.value)}
-            placeholder="예: 개냥이, 장모"
-            className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-adopt-500"
-          />
-        </div>
+        <CatTagPicker value={tags} onChange={setTags} />
 
         {error && <p className="text-sm text-rose-500">{error}</p>}
 
